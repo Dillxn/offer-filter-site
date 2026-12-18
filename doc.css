@@ -76,6 +76,17 @@ h3 .since{margin:0 0 0 6px}
 .legal ul{padding-left:22px}
 .legal section{scroll-margin-top:16px}
 
+/* Changelog: one card-less entry per version, grouped by series. */
+.changelog h2{margin-top:40px}
+.changelog-release{scroll-margin-top:16px;padding:14px 0 6px;border-top:1px solid var(--line)}
+.changelog-release h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0}
+.changelog-release h3 a{text-decoration:none;font:700 22px/1.2 Baloo,Arial,sans-serif}
+.changelog-release h3 a:hover{text-decoration:underline}
+.changelog-release time{color:var(--muted);font-size:15px;font-weight:400}
+.changelog-latest{padding:0 8px;border-radius:99px;background:var(--sage);color:var(--ink);font:700 13px/1.7 Atkinson,Arial,sans-serif}
+.changelog-headline{margin:4px 0 6px;font-weight:700}
+.changelog-release ul{margin:0 0 8px}
+
 /* Footer: links, the independence note and the signature. */
 .site-footer{max-width:46rem;margin:0 auto;padding:22px max(20px,5vw) 36px;border-top:1px solid var(--line);text-align:center}
 .site-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px}

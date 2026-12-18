@@ -230,7 +230,7 @@ async function main() {
     }
     const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
     const listed = [...sitemap.matchAll(/<loc>https:\/\/offerfilter\.org([^<]*)<\/loc>/g)].map(m => m[1]);
-    assert.deepEqual(listed, ['/', '/install/', '/privacy/', '/terms/', '/license/']);
+    assert.deepEqual(listed, ['/', '/install/', '/changelog/', '/privacy/', '/terms/', '/license/']);
     for (const loc of listed) assert.equal(await get(base, loc), 200, 'sitemap ' + loc);
     assert.match(fs.readFileSync(path.join(root, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/offerfilter\.org\/sitemap\.xml/);
     assert.equal(await get(base, '/no-such-page/'), 404);

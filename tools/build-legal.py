@@ -370,7 +370,7 @@ def page(slug_name, meta, title, intro, body, source_note):
 {body}
 </main>
 <footer class="site-footer">
-<nav aria-label="Legal and source"><a href="../">Home</a><a href="../install/">Install</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../license/">License</a><a href="{SOURCE_CODE}">Source code (MIT)</a></nav>
+<nav aria-label="Legal and source"><a href="../">Home</a><a href="../install/">Install</a><a href="../changelog/">Changelog</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../license/">License</a><a href="{SOURCE_CODE}">Source code (MIT)</a></nav>
 <p class="independent">Offer Filter is independent and isn’t affiliated with DoorDash.</p>
 <p class="contact">Privacy, data deletion or security: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
 <div class="signature"><picture><source type="image/webp" srcset="../assets/jesus-loves-you-signature.webp?v={v}"><img src="../assets/jesus-loves-you-signature.png?v={v}" width="432" height="341" loading="lazy" decoding="async" alt="Jesus Loves You. We love each other because He loves us first. 1 John 4:19."></picture></div>

@@ -12,6 +12,7 @@ signed APK and update feed are served from https://dash-offer-filter-build.onren
 |---|---|
 | `/` (`index.html`, `style.css`, `page.js`, `scene.js`, `player.js`, `assets/scenery.js`, `assets/gl.js`, `assets/models.js`, `assets/film.js`, `assets/app/`) | Hero, the 21-second film drawn live in 3D, the riding 3D scenery, and the Help, Feedback, About and Tip dialogs. Dialogs have addresses: `/#help`, `/#feedback`, `/#about`, `/#tip`. The sky button cycles Day, Night, System and Auto as the app's does (see "The page in 3D"). |
 | `/install/` (`install/index.html`, `install/install.js`) | The download button and the step-by-step setup guide. The button is labelled from `assets/release.json`. |
+| `/changelog/` | Generated from the app's `RELEASE_NOTES.md` by `tools/build-changelog.py`: each published version's headline and points, without code names, quotes or test notes, linking to the full notes on GitHub. |
 | `/privacy/`, `/terms/`, `/license/` | Generated from the app's `PRIVACY.md`, `TERMS.md` and `LICENSE`; Privacy adds a "This website" section. |
 | `404.html`, `robots.txt`, `sitemap.xml` | Not-found page, crawler rules and sitemap. |
 
@@ -23,7 +24,8 @@ Run from this repository, with the app repository checked out beside it (`../das
 `--app-repo PATH`, or set `OFFER_FILTER_APP_REPO`):
 
 ```sh
-python3 tools/sync-release.py --live   # assets/release.json from what Render serves (without --live: the app's release/latest.json)
+python3 tools/sync-release.py --live   # assets/release.json from what Render serves (without --live: the app's release/latest.json); then runs build-changelog.py
+python3 tools/build-changelog.py       # changelog/ from the app's RELEASE_NOTES.md, up to the version in assets/release.json (sync-release.py runs it)
 python3 tools/build-legal.py           # terms/, privacy/, license/ from the app's TERMS.md, PRIVACY.md, LICENSE
 NODE_PATH="$(npm root -g)" node tools/test-launch-help.cjs   # local Chromium checks and release gates; nothing is sent anywhere
 NODE_PATH="$(npm root -g)" node tools/test-site.cjs          # the live film, its player and the 3D scenery in Chromium
