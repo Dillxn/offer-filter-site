@@ -1,8 +1,8 @@
 {
-  "versionName": "0.6.99",
-  "versionCode": 191,
+  "versionName": "0.7.0",
+  "versionCode": 192,
   "sizeBytes": 1744787,
-  "sha256": "89791fa6fa5721377457708f5431b180bbc5aa1292ae4f58aaa98d5c47aeff70",
+  "sha256": "65fc3215deb6ae98ee014e94c600090b2ab1808ceab25116673805724554668c",
   "apkUrl": "https://dash-offer-filter-build.onrender.com/OfferFilter.apk",
   "date": "2026-12-18"
 }
