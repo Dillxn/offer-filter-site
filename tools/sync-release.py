@@ -13,6 +13,8 @@ site never labels a version Render does not serve. The page reads assets/release
 
 apkUrl is always the Render APK, the same file the app's own updater installs. date is the day (UTC) the feed was
 committed in the app repository, or Render's Last-Modified with --live; --date YYYY-MM-DD overrides it.
+After writing, it runs tools/build-changelog.py, so /changelog/ lists the same version (--check checks only
+release.json; run build-changelog.py --check for the page).
 Only the Python standard library is used.
 """
 import argparse
@@ -121,6 +123,13 @@ def main():
     if current != text:
         TARGET.write_text(text, encoding='utf-8')
     print(('wrote ' if current != text else 'unchanged ') + str(TARGET.relative_to(SITE)) + '\n' + text, end='')
+    # The changelog lists versions up to the one just written, so it follows at once (tools/build-changelog.py).
+    changelog = [sys.executable, str(SITE / 'tools/build-changelog.py')]
+    if args.app_repo:
+        changelog += ['--app-repo', str(args.app_repo)]
+    if subprocess.run(changelog).returncode:
+        fail('assets/release.json was written, but the changelog was not; fix the above and run '
+             'tools/build-changelog.py')
 
 
 if __name__ == '__main__':
