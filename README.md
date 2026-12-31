@@ -54,7 +54,7 @@ and the guide marks what is new in 0.5.0. Deploy this site before the Render pag
 
 ## Feedback
 
-The feedback form posts the chosen type and the typed message, marked `web`, to the Offer Filter feedback endpoint
+The feedback form posts the chosen type and the typed message (with an optional email for a reply as its last line, `Reply to: ...`), marked `web`, to the Offer Filter feedback endpoint
 (a Supabase Edge Function, `backend/anonymous-feedback` in the app repository). It needs no account and sends no
 diagnostics. It times out after 15 seconds and explains rate limits (429), rejected messages (400/413), being offline
 and other failures, keeping the message on any failure. The endpoint accepts only the `https://` origins of this site,

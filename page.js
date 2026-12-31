@@ -4,7 +4,7 @@
   const FEEDBACK_ENDPOINT = 'https://nwglojlrzfbsibtoqjzc.supabase.co/functions/v1/offer-filter-feedback';
   const FEEDBACK_TIMEOUT_MS = 15000;
   const FEEDBACK_MAX = 4000;
-  const MEDIA = '?v=20261024-103', play = $('film-play');
+  const MEDIA = '?v=20261231-104', play = $('film-play');
   let film = window.offerFilm || videoFallback();
   // The live player (player.js) and the MP4 share one interface: play(), pause(), paused, ended and their events.
   // Without a canvas or the film script, the composed MP4 for this screen plays instead, with native controls.
@@ -105,10 +105,12 @@
   route();
 
   // Feedback: accountless, sent only on Send, with honest messages for each way it can fail.
-  const form = $('feedback-form'), field = $('feedback-message'), submit = $('feedback-submit');
+  const form = $('feedback-form'), field = $('feedback-message'), reply = $('feedback-reply'), submit = $('feedback-submit');
   const status = $('feedback-status'), count = $('feedback-count');
   const MESSAGES = {
     empty: 'Please type a message first.',
+    email: 'Check your email address, or leave it empty.',
+    tooLong: 'Shorten your message a little so your email fits too.',
     offline: 'You’re offline. Your message is still here; send it when you have signal.',
     network: 'Couldn’t reach the feedback service. Your message is still here; check your connection and try again.',
     timeout: 'No answer after 15 seconds. Your message is still here; try again when your signal is better.',
@@ -133,6 +135,9 @@
       say('');
     }
   });
+  reply.addEventListener('input', () => {
+    if (reply.getAttribute('aria-invalid') === 'true') { reply.removeAttribute('aria-invalid'); say(''); }
+  });
   updateCount();
   form.addEventListener('submit', async event => {
     event.preventDefault();
@@ -144,6 +149,16 @@
       field.focus();
       return;
     }
+    // The address goes as the message's last line, as the app sends it: the service has no field for one.
+    const address = reply.value.trim();
+    if (address && !/^[^\s@<>",;:]{1,64}@[^\s@<>",;:]+\.[^\s@<>",;:.]{2,}$/.test(address)) {
+      reply.setAttribute('aria-invalid', 'true');
+      say(MESSAGES.email, 'error');
+      reply.focus();
+      return;
+    }
+    const sent = address ? message + '\n\nReply to: ' + address : message;
+    if (sent.length > FEEDBACK_MAX) { say(MESSAGES.tooLong, 'error'); field.focus(); return; }
     if (navigator.onLine === false) { say(MESSAGES.offline, 'error'); return; }
     sending = true;
     submit.disabled = true;
@@ -159,7 +174,7 @@
         body: JSON.stringify({
           kind: 'feedback',
           category: $('feedback-category').value,
-          message,
+          message: sent,
           appVersion: 'web',
           diagnosticsConsented: false
         }),
@@ -169,6 +184,7 @@
       const result = await response.json().catch(() => ({}));
       if (response.ok && result.ok) {
         field.value = '';
+        reply.value = '';
         updateCount();
         say(result.reference ? 'Sent · reference ' + result.reference + '. Thank you.' : 'Sent. Thank you.', 'success');
       } else if (response.status === 429) {
@@ -188,7 +204,7 @@
     }
   });
 
-  // A privacy question that needs an answer goes to the private address; feedback can't be answered.
+  // A privacy question that needs an answer goes to the private address.
   const category = $('feedback-category'), hint = $('feedback-hint');
   const generalHint = hint.textContent;
   category.addEventListener('change', () => {

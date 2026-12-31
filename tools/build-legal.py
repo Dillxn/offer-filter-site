@@ -53,15 +53,16 @@ local storage, and they never leave your device: the sky you chose with the sky 
 Auto), whether the film's captions are on, and whether your device draws the page's 3D graphics in software, so \
 the next visit starts lighter. Clearing this site's data in your browser removes them.
 - **Feedback form.** Nothing is sent until you tap Send. Then the site sends the type you chose and the message you \
-typed, marked as coming from the website, to the Offer Filter feedback service: a Supabase Edge Function, reached \
+typed, with your email if you added one for a reply, marked as coming from the website, to the Offer Filter feedback service: a Supabase Edge Function, reached \
 through Supabase's network (which includes Cloudflare). The service turns your connection's IP address into a \
 rotating, one-way rate-limit value and does not store the IP address with your feedback. Supabase and Cloudflare \
 handle ordinary connection data under their own policies, and the developer can see the request logs Supabase keeps \
 for the project, which can record each request's IP address and browser details, for as long as Supabase keeps them. \
 Feedback is deleted after 90 days.
 - **Who reads feedback.** Feedback may be reviewed by the developer, with the help of AI assistants such as \
-Anthropic's Claude or OpenAI's ChatGPT/Codex, to investigate problems. There is no reply address, so we can't answer \
-you directly. Please leave out customer names, addresses, payment, account or password details.
+Anthropic's Claude or OpenAI's ChatGPT/Codex, to investigate problems. If you add your email, it is used only to answer \
+you and is deleted with the feedback after 90 days; feedback with an email isn't anonymous, so leave it empty to stay \
+anonymous. Please leave out customer names, addresses, payment, account or password details.
 - **Download.** The download button goes first to the Offer Filter feedback service, which counts the download as \
 described above and sends your browser on to the app's file on its update server on Render \
 (dash-offer-filter-build.onrender.com); both receive ordinary connection information. The install page reads the \
@@ -71,7 +72,7 @@ Source-code links open GitHub, and the emblem at the foot of the home page opens
 handle your visit under their own policies.
 - **Contact.** For privacy, data deletion or security requests, email {CONTACT}. Unlike feedback, email isn't \
 anonymous: the developer sees your address and uses it only to answer you. To ask about feedback you sent, include \
-its reference: feedback has no name or account, so the reference is how it can be found. Please send everything else \
+its reference: feedback has no name or account, and no email unless you add one, so the reference is how it can be found. Please send everything else \
 as anonymous feedback.
 """
 

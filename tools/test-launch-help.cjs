@@ -614,10 +614,23 @@ async function main() {
       assert.equal(await field.inputValue(), '', 'sent: field cleared');
       assert.equal(await page.locator('#feedback-count').textContent(), '0 / 4,000');
       assert.deepEqual(sent[sent.length - 1], {kind: 'feedback', category: 'bug', message: message.trim(), appVersion: 'web', diagnosticsConsented: false});
+      // The optional email: a bad one is pointed out and nothing goes; a good one is the message's last line.
+      const reply = page.locator('#feedback-reply');
+      await field.fill('Hello');
+      await reply.fill('not an email');
+      const unsent = sent.length;
+      await send();
+      await expectStatus('Check your email address, or leave it empty.');
+      assert.equal(sent.length, unsent, 'bad email: nothing attempted');
+      await reply.fill('dasher@example.com');
+      await send();
+      await expectStatus('Sent · reference abcd1234. Thank you.');
+      assert.equal(sent[sent.length - 1].message, 'Hello\n\nReply to: dasher@example.com');
+      assert.equal(await reply.inputValue(), '', 'sent: email cleared');
       const disclosure = await page.locator('#feedback-dialog').innerText();
       assert(disclosure.includes('AI assistants such as Anthropic’s Claude or OpenAI’s ChatGPT/Codex'), 'AI-review disclosure');
       assert(disclosure.includes('No account needed') && !/GitHub/.test(disclosure), 'accountless copy');
-      // Choosing Privacy points to the private address (feedback can't be answered); other types restore the hint.
+      // Choosing Privacy points to the private address ; other types restore the hint.
       const hint = page.locator('#feedback-hint');
       await page.selectOption('#feedback-category', 'privacy');
       assert(await page.locator(`#feedback-hint a[href="mailto:${CONTACT}"]`).count(), 'privacy hint names the contact');
